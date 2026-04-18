@@ -1,4 +1,5 @@
-package com.example.Sale.Campaign.Management.System.Models;
+
+package com.example.Discount.Campaign.Automation.System.Models;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;

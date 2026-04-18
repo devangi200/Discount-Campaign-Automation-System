@@ -1,7 +1,7 @@
-package com.example.Sale.Campaign.Management.System.Controllers;
+package com.example.Discount.Campaign.Automation.System.Controllers;
 
-import com.example.Sale.Campaign.Management.System.Models.Campaign;
-import com.example.Sale.Campaign.Management.System.Services.CampaignService;
+import com.example.Discount.Campaign.Automation.System.Models.Campaign;
+import com.example.Discount.Campaign.Automation.System.Services.CampaignService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

@@ -1,10 +1,10 @@
-package com.example.Sale.Campaign.Management.System.Controllers;
+package com.example.Discount.Campaign.Automation.System.Controllers;
 
-import com.example.Sale.Campaign.Management.System.DTO.ProductDTO;
-import com.example.Sale.Campaign.Management.System.DTO.ResponseDTO;
-import com.example.Sale.Campaign.Management.System.Models.ProductPriceHistory;
-import com.example.Sale.Campaign.Management.System.Repository.ProductPriceRepository;
-import com.example.Sale.Campaign.Management.System.Services.ProductService;
+import com.example.Discount.Campaign.Automation.System.DTO.ProductDTO;
+import com.example.Discount.Campaign.Automation.System.DTO.ResponseDTO;
+import com.example.Discount.Campaign.Automation.System.Models.ProductPriceHistory;
+import com.example.Discount.Campaign.Automation.System.Repository.ProductPriceRepository;
+import com.example.Discount.Campaign.Automation.System.Services.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

@@ -1,4 +1,6 @@
-package com.example.Sale.Campaign.Management.System.Models;
+
+package com.example.Discount.Campaign.Automation.System.Models;
+
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
@@ -10,16 +12,6 @@ import java.util.List;
 @Entity
 @Table(name = "campaign")
 public class Campaign {
-    @Override
-    public String toString() {
-        return "Campaign{" +
-                "campaignId=" + campaignId +
-                ", title='" + title + '\'' +
-                ", startDate=" + startDate +
-                ", endDate=" + endDate +
-                ", campaignDiscounts=" + campaignDiscounts +
-                '}';
-    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

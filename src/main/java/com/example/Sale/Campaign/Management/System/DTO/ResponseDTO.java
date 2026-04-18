@@ -1,4 +1,6 @@
-package com.example.Sale.Campaign.Management.System.DTO;
+
+package com.example.Discount.Campaign.Automation.System.DTO;
+
 
 import org.springframework.http.HttpStatus;
 

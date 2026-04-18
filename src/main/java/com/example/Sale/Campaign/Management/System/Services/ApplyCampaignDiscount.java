@@ -28,6 +28,7 @@ public class ApplyCampaignDiscount {
     ProductRepository productRepository;
     @Autowired
     ProductPriceRepository productPriceRepository;
+
     @Transactional
     public void startAndApplyDiscount() {
         List<Object[]> objectList = this.campaignRepository.startCampaignDiscountList();
@@ -43,13 +44,12 @@ public class ApplyCampaignDiscount {
                 campaigns.add(optional.get());
             }
         }
-            for(Campaign campaign:campaigns)
-            {
-                applyDiscount(campaign);
-            }
+        for (Campaign campaign : campaigns) {
+            applyDiscount(campaign);
+        }
     }
 
-    public void applyDiscount(Campaign campaign){
+    public void applyDiscount(Campaign campaign) {
         List<CampaignDiscount> campaignDiscounts = campaign.getCampaignDiscounts();
         List<ProductPriceHistory> historyList = new ArrayList<>();
 
@@ -66,19 +66,20 @@ public class ApplyCampaignDiscount {
         productPriceRepository.saveAll(historyList);
 
     }
-    public Product applyDiscountOnProduct(CampaignDiscount campaignDiscount,Product product)
-    {
-        double currentPrice= product.getCurrentprice();
-        double discount= campaignDiscount.getDiscount();
 
-        double updatedPrice=currentPrice-(currentPrice*discount/100);
+    public Product applyDiscountOnProduct(CampaignDiscount campaignDiscount, Product product) {
+        double currentPrice = product.getCurrentprice();
+        double discount = campaignDiscount.getDiscount();
+
+        double updatedPrice = currentPrice - (currentPrice * discount / 100);
         product.setCurrentprice(updatedPrice);
-        product.setDiscount(product.getDiscount()+discount);
+        product.setDiscount(product.getDiscount() + discount);
 
         return product;
     }
-    public ProductPriceHistory createHistory(Campaign campaign,Product product){
-        ProductPriceHistory productPriceHistory=new ProductPriceHistory();
+
+    public ProductPriceHistory createHistory(Campaign campaign, Product product) {
+        ProductPriceHistory productPriceHistory = new ProductPriceHistory();
 
         productPriceHistory.setDate(campaign.getStartDate());
         productPriceHistory.setDiscount(product.getDiscount());

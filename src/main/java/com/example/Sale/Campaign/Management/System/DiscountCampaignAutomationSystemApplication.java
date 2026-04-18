@@ -1,4 +1,5 @@
-package com.example.Sale.Campaign.Management.System;
+package com.example.Discount.Campaign.Automation.System;
+
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -6,10 +7,10 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
 @EnableScheduling
-public class SaleCampaignManagementSystemApplication {
+public class DiscountCampaignAutomationSystemApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(SaleCampaignManagementSystemApplication.class, args);
+		SpringApplication.run(DiscountCampaignAutomationSystemApplication.class, args);
 	}
 
 }

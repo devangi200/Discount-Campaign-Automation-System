@@ -25,38 +25,35 @@ public class RemoveCampaignDiscount {
     @Autowired
     ProductRepository productRepository;
 
-    public void removeCampaign(){
-        List<Object[]> objectList =campaignRepository.endCampaignDiscountList();
-        List<Campaign>campaigns=new ArrayList<>();
-            for(Object[] object:objectList)
-            {
-                int campaignId= (int) object[0];
-                Optional<Campaign>optional=campaignRepository.findById(campaignId);
-                if(optional.isPresent()){
-                   campaigns.add(optional.get());
-                }
+    public void removeCampaign() {
+        List<Object[]> objectList = campaignRepository.endCampaignDiscountList();
+        List<Campaign> campaigns = new ArrayList<>();
+        for (Object[] object : objectList) {
+            int campaignId = (int) object[0];
+            Optional<Campaign> optional = campaignRepository.findById(campaignId);
+            if (optional.isPresent()) {
+                campaigns.add(optional.get());
             }
-            for(Campaign campaign:campaigns)
-            {
-                for(CampaignDiscount campaignDiscount: campaign.getCampaignDiscounts())
-                {
-                    Product product=campaignDiscount.getProduct();
+        }
+        for (Campaign campaign : campaigns) {
+            for (CampaignDiscount campaignDiscount : campaign.getCampaignDiscounts()) {
+                Product product = campaignDiscount.getProduct();
 
-                    ProductPriceHistory oldpricehistory=productPriceRepository.getPriceHistory(campaign.getStartDate(),campaignDiscount.getProduct().getProductId());
-                    
-                    ProductPriceHistory newPriceHistory = new ProductPriceHistory();
-                    newPriceHistory.setDate(new Date(System.currentTimeMillis()));
-                    newPriceHistory.setProduct(product);
-                    newPriceHistory.setDiscount(product.getDiscount());
-                    newPriceHistory.setPrice(product.getCurrentprice());
+                ProductPriceHistory oldpricehistory = productPriceRepository.getPriceHistory(campaign.getStartDate(), campaignDiscount.getProduct().getProductId());
 
-                    product.setDiscount(oldpricehistory.getDiscount());
-                    product.setCurrentprice(oldpricehistory.getPrice());
+                ProductPriceHistory newPriceHistory = new ProductPriceHistory();
+                newPriceHistory.setDate(new Date(System.currentTimeMillis()));
+                newPriceHistory.setProduct(product);
+                newPriceHistory.setDiscount(product.getDiscount());
+                newPriceHistory.setPrice(product.getCurrentprice());
 
-                    this.productRepository.save(product);
-                    this.productPriceRepository.save(newPriceHistory);
+                product.setDiscount(oldpricehistory.getDiscount());
+                product.setCurrentprice(oldpricehistory.getPrice());
 
-                }
+                this.productRepository.save(product);
+                this.productPriceRepository.save(newPriceHistory);
+
             }
+        }
     }
 }

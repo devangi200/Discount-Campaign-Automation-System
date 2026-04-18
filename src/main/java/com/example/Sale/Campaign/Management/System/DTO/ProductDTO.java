@@ -1,4 +1,4 @@
-package com.example.Sale.Campaign.Management.System.DTO;
+package com.example.Discount.Campaign.Automation.System.DTO;
 
 public class ProductDTO {
     private String title;

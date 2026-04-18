@@ -9,10 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.example</groupId>
-	<artifactId>Sale-Campaign-Management-System</artifactId>
+	<artifactId>Discount Campaign Automation System</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>Sale-Campaign-Management-System</name>
-	<description>Sale Campaign Management System is a Spring Boot-based backend that manages product promotions with dynamic pricing and campaign tracking. It provides RESTful APIs for campaign creation, product management, and pricing history.</description>
+	<name>Discount Campaign Automation System</name>
+	<description>Discount Campaign Automation System is a Spring Boot-based backend that manages product promotions with dynamic pricing and campaign tracking. It provides RESTful APIs for campaign creation, product management, and pricing history.</description>
 	<url/>
 	<licenses>
 		<license/>

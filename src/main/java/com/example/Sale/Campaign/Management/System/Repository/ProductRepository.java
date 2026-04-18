@@ -1,6 +1,7 @@
-package com.example.Sale.Campaign.Management.System.Repository;
 
-import com.example.Sale.Campaign.Management.System.Models.Product;
+package com.example.Discount.Campaign.Automation.System.Repository;
+
+import com.example.Discount.Campaign.Automation.System.Models.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

@@ -1,6 +1,7 @@
-package com.example.Sale.Campaign.Management.System.DTO;
 
-import com.example.Sale.Campaign.Management.System.Models.Product;
+package com.example.Discount.Campaign.Automation.System.DTO;
+
+import com.example.Discount.Campaign.Automation.System.Models.Product;
 
 import java.util.List;
 

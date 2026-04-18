@@ -23,7 +23,7 @@ public class CampaignService {
     @Transactional
     public ResponseDTO createCampaign(Campaign campaign) {
         System.out.println(campaign.toString());
-        ResponseDTO responseDTO=new ResponseDTO();
+        ResponseDTO responseDTO = new ResponseDTO();
         try {
             List<CampaignDiscount> campaignDiscountList = campaign.getCampaignDiscounts();
             if (campaignDiscountList != null) {
@@ -37,7 +37,7 @@ public class CampaignService {
                 responseDTO.setHttpStatus(HttpStatus.CREATED);
                 responseDTO.setBody(savedcampaign);
             }
-        }catch (Exception e) {
+        } catch (Exception e) {
             responseDTO.setMessage("Failed to save");
             responseDTO.setHttpStatus(HttpStatus.BAD_REQUEST);
             responseDTO.setBody(e.getMessage());
